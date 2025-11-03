@@ -1,0 +1,84 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View_Teachers</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'teachers/css/styles.css' %}">
+
+</head>
+<body>
+    <div class="container">
+        <h2>Teachers List</h2>
+        <button class="add-button" onclick="openModal()">Add Teacher</button>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Subject</th>
+                    <th>PhoneNo</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for teacher in teachers %}
+                <tr>
+                    <td>{{ teacher.name }}</td>
+                    <td>{{ teacher.subject }}</td>
+                    <td>{{ teacher.phone }}</td>
+                    <td>{{ teacher.email }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div id="teacherModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3>Add New Teacher</h3>
+            <form method="POST" action="{% url 'add_teacher' %}">
+                {% csrf_token %}
+                <label>Name:</label>
+                <input type="text" name="name" required>
+
+                <label>Subject:</label>
+                <input type="text" name="subject" required>
+
+                <label>Email:</label>
+                <input type="email" name="email" required>
+
+                <label>Phone Number:</label>
+                <input type="tel" name="phone" required>
+
+                <label>Address:</label>
+                <textarea name="address" rows="3" required></textarea>
+
+                <label>Hire Date:</label>
+                <input type="date" name="hire_date" required>
+
+                <button type="submit" class="submit-btn">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openModal() {
+            document.getElementById("teacherModal").style.display = "block";
+        }
+
+        function closeModal() {
+            document.getElementById("teacherModal").style.display = "none";
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target == document.getElementById("teacherModal")) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
